@@ -13,6 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
       // Clear loading message
       activitiesList.innerHTML = "";
 
+      // Reset activity dropdown to just the placeholder before repopulating
+      activitySelect.innerHTML = '<option value="">-- Select an activity --</option>';
+
       // Populate activities list
       Object.entries(activities).forEach(([name, details]) => {
         const activityCard = document.createElement("div");
@@ -52,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const removeBtn = document.createElement("button");
             removeBtn.className = "participant-remove";
             removeBtn.setAttribute("aria-label", `Remove ${p}`);
-            removeBtn.innerHTML = "&times;";
+            removeBtn.innerHTML = "🗑";
 
             // Remove handler
             removeBtn.addEventListener("click", async () => {
